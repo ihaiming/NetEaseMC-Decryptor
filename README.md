@@ -199,4 +199,4 @@ If you modify or distribute this project, you must also comply with the GPL-3.0 
 
 ## 支持项目
 
-如果这个项目对你有帮助，请给它一个 **Star**！这是对我们最大的鼓励。
+如果这个项目对你有帮助，请给它一个 **⭐Star**！这是对我们最大的鼓励。
