@@ -22,7 +22,7 @@
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p class="muted">Effective Date: 2026-09-15</p>
+    <p class="muted">Effective Date: 2026-12-24</p>
     <p class="muted">This English version is machine-translated using DeepSeek for reference only. In case of any discrepancy or ambiguity, the Chinese version shall prevail.</p>
     <p class="muted">For the authoritative version, please refer to the <a href="privacy.html">Chinese version</a>.</p>
 
@@ -35,17 +35,19 @@
     <p>2.1 <strong>Save Files</strong>: This Tool <strong>does not</strong> collect, upload, store, or view your save files. All file processing is performed locally in your browser.</p>
     <p>2.2 <strong>Personal Information</strong>: This Tool <strong>does not require</strong> you to provide any personally identifiable information (such as name, email address, phone number, etc.), nor does it offer account registration or login functions.</p>
     <p>2.3 <strong>Decryption Results</strong>: Decrypted files also exist only on your local device. You download them yourself or overwrite the original files. This Tool cannot access them.</p>
+    <p>2.4 <strong>Other Information</strong>: This Tool does not use any analytics, advertising, or user-tracking services, and does not actively collect device identifiers, browsing history, or other personal information.</p>
 
     <h2>3. Local Storage and Cookies</h2>
-    <p>3.1 This Tool may use <strong>localStorage</strong> and <strong>Cookies</strong> to record the following preference information:</p>
-    <p>· Whether the folder selection function is available (to avoid repeated detection);</p>
-    <p>· The ignore status and specific version number of update reminders.</p>
-    <p>3.2 The above information is stored only in your browser locally, does not involve any personal identification, and will not be uploaded or shared with third parties.</p>
-    <p>3.3 You can clear this local storage and these cookies through your browser settings without affecting the normal use of this Tool.</p>
+    <p>3.1 This Tool uses <strong>localStorage</strong> and <strong>Cookies</strong> to store the following local preferences:</p>
+    <p>· <strong>localStorage key <code>fsApiPseudoUnsupported</code></strong>: records the result of the browser folder selection capability check to avoid repeated detection;</p>
+    <p>· <strong>Cookie <code>version_ignore_forever</code></strong>: records the version number for which you chose "Don't remind again", valid for 3650 days;</p>
+    <p>· <strong>Cookie <code>version_last_remind</code></strong>: records the time when you chose "Remind me later (24h)", valid for 1 day.</p>
+    <p>3.2 The above information is stored only in your browser locally and is used to provide the corresponding functions. It is not uploaded or shared with third parties.</p>
+    <p>3.3 You can clear this local storage and these cookies through your browser settings. After clearing, the related reminders and compatibility detection will run again, but the decryption functions themselves are not affected.</p>
 
     <h2>4. Version Check Requests</h2>
     <p>4.1 This Tool requests the public <strong>version.json</strong> file from the project server to check whether a new version is available.</p>
-    <p>4.2 This request does not carry any personal data, save content, or browsing history. It is used solely to obtain version information.</p>
+    <p>4.2 This request does not contain your save content, account information, or browsing history. As with any network request, your browser sends basic technical information such as your IP address, User-Agent, and Referer (if sent by the browser) to the server, which may record this information solely to obtain version information and for basic operation and maintenance.</p>
     <p>4.3 During the request, the server may record basic access logs (see Section 5).</p>
 
     <h2>5. Server Logs</h2>
@@ -58,12 +60,11 @@
     <p>5.3 The retention period of logs is determined by the server hosting provider. The Project Author does not actively collect or analyze these logs.</p>
 
     <h2>6. Third-Party Services</h2>
-    <p>6.1 This Tool uses the following third-party resources:</p>
-    <p>· <strong>JSZip</strong>: loaded via CDN, used to process ZIP files locally in the browser;</p>
-    <p>· <strong>Google Fonts</strong>: used to load page fonts;</p>
-    <p>· <strong>shields.io</strong>: used to display the license badge.</p>
-    <p>6.2 When loading these resources, your browser may send requests to the corresponding third-party servers, and those third parties may record their own access logs. The Project Author is not responsible for the data handling practices of third-party services.</p>
-    <p>6.3 If you do not wish to communicate with these third-party servers, you may choose to use this Tool offline (by opening the local HTML file directly), though some features may be limited.</p>
+    <p>6.1 The pages of this Tool actually load the following third-party resources:</p>
+    <p>· <strong>JSZip</strong> (<code>cdnjs.cloudflare.com</code>, a CDN provided by Cloudflare): used to process ZIP files locally in the browser;</p>
+    <p>· <strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>): used to load page fonts.</p>
+    <p>6.2 When loading these resources, your browser sends requests to the corresponding third-party servers. These requests may include technical information such as your IP address, User-Agent, and Referer, and the third parties may record logs under their own policies and privacy rules. These services may be located outside China, so requests to them may involve cross-border transfer of information such as IP addresses. The Project Author cannot control how third parties handle this information.</p>
+    <p>6.3 If you do not wish to communicate with these third-party servers, you can save the page and dependencies such as JSZip locally and use the Tool offline. When offline, version checking is unavailable (without affecting decryption); ZIP decryption requires JSZip to be provided locally, and folder decryption does not depend on JSZip.</p>
 
     <h2>7. Data Security</h2>
     <p>7.1 Because save files never leave your browser, this Tool fundamentally reduces the risk of data leakage.</p>
@@ -74,15 +75,13 @@
     <p>8.2 If you are a minor, please use this Tool under the guidance of a guardian.</p>
 
     <h2>9. Policy Changes</h2>
-    <p>9.1 This Privacy Policy may be updated at any time, and updates will be posted on this page.</p>
+    <p>9.1 This Privacy Policy may be updated at any time. Updates will be posted on this page together with a revised effective date.</p>
     <p>9.2 In the event of significant changes, the Project Author may notify users through version update reminders or other means.</p>
     <p>9.3 Continued use of this Tool constitutes acceptance of the modified Privacy Policy.</p>
 
     <h2>10. Contact Us</h2>
-    <p>10.1 If you have any questions, comments, or suggestions about this Privacy Policy, please contact us through the project's GitHub Issues page.</p>
+    <p>10.1 If you have any questions, comments, or suggestions about this Privacy Policy, please contact us via the <a href="https://hm0.top/start-page.html" target="_blank">Contact Us</a> page or the project's GitHub Issues page.</p>
 
-    <p class="muted">The final right of interpretation of this Privacy Policy belongs to the Project Author.</p>
-
-    <p><a href="index.html">Back to Home</a></p>
+    <p><a href="index_EN.html">Back to Home</a></p>
 </body>
 </html>

@@ -10,11 +10,7 @@ Please do not delete this content, thank you very much!
     <meta charset="UTF-8">
     <meta name="author" content="ihaiming - github.com/ihaiming/NetEaseMC-Decryptor - GPL v3.0">
     <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta http-equiv="Cache-Control" content="no-transform">
-    <meta http-equiv="Cache-Control" content="no-siteapp">
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
     <meta name="keywords" content="NetEase Minecraft Decryption, Minecraft Decryption Tool, NetEase MC Save Decrypt, NetEase Minecraft World Decryption, NetEaseMCDecryptor, Minecraft Save File Decryption, Decrypt NetEase MC Saves, NetEase Bedrock Decryption Utility">
     <meta name="description" content="This site can decrypt NetEase Edition Minecraft saves with one click and can also be deployed locally.">
@@ -642,12 +638,12 @@ Please do not delete this content, thank you very much!
     </div>
 
     <footer>
-        <a href="terms_EN.html" target="_blank">Terms of Service</a> | 
-        <a href="privacy_EN.html" target="_blank">Privacy Policy</a>
+        <a href="terms_EN.html" target="_blank" rel="noopener noreferrer">Terms of Service</a> | 
+        <a href="privacy_EN.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
         <br>
-        <a href="https://hm0.top/start-page.html" target="_blank">Contact Us</a>
+        <a href="https://hm0.top/start-page.html" target="_blank" rel="noopener noreferrer">Contact Us</a>
         <br>
-        <a href="https://hm0.top/go/mc.html" target="_blank">Project Source</a>
+        <a href="https://hm0.top/go/mc.html" target="_blank" rel="noopener noreferrer">Project Source</a>
     </footer>
 
     <button class="about-btn" id="aboutBtn" title="About Us">?</button>
@@ -664,7 +660,7 @@ Please do not delete this content, thank you very much!
                 <br>
                 <small style="font-style: italic; color: #666;">Please be advised that this English page has been machine-translated using DeepSeek. The project provider assumes no liability for any errors or ambiguities arising from the machine translation. Furthermore, this project uses the GPL v3.0 open-source license.</small>
                 <br>
-                <span style="font-size: 0.9rem; font-weight: 500;">Please be sure to read the <a href="terms_EN.html" target="_blank">Terms of Service</a> and <a href="privacy_EN.html" target="_blank">Privacy Policy</a> before use.</span>
+                <span style="font-size: 0.9rem; font-weight: 500;">Please be sure to read the <a href="terms_EN.html" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="privacy_EN.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> before use.</span>
             </div>
             <div class="sweet-alert-footer">
                 <button class="sweet-alert-btn" id="sweetAlertConfirmBtn">OK</button>
@@ -686,18 +682,117 @@ Please do not delete this content, thank you very much!
     </div>
 
     <script>
-        (function() {
+        (function () {
             'use strict';
 
-            const CURRENT_VERSION = '1.4.5';
-            const CURRENT_BUILD = 1450;
-            const VERSION_CHECK_URL = 'https://mc.hm0.top/upload/version.json';
-            const COOKIE_IGNORE_FOREVER = 'version_ignore_forever';
-            const COOKIE_LAST_REMIND = 'version_last_remind';
+            /* ==================== 配置 ==================== */
+            const CONFIG = {
+                version: '1.4.6',
+                build: 1460,
+                versionCheckUrl: 'https://mc.hm0.top/upload/version.json',
+                cookieIgnoreForever: 'version_ignore_forever',
+                cookieLastRemind: 'version_last_remind',
+                remindIntervalMs: 24 * 60 * 60 * 1000,
+                encryptionHeader: new Uint8Array([0x80, 0x1D, 0x30, 0x01]),
+                language: 'en'
+            };
 
+            /* ==================== 界面文案 ==================== */
+            const TEXT = {
+                "progress": {
+                    "label": "Progress: ",
+                    "readingZip": "Reading ZIP file...",
+                    "locating": "Analyzing save structure...",
+                    "gettingKey": "Getting decryption key...",
+                    "decryptingRepacking": "Decrypting and repacking files...",
+                    "processing": "Processing: {0}/{1}",
+                    "generating": "Generating complete decrypted save...",
+                    "scanning": "Scanning folder...",
+                    "readingEncryption": "Reading encryption information...",
+                    "decryptingFiles": "Decrypting files...",
+                    "processingFile": "Processing file: {0}/{1}",
+                    "folderComplete": "Folder decryption complete!"
+                },
+                "errors": {
+                    "network": "Network error",
+                    "noCurrent": "Error: CURRENT file not found. Please ensure this is a valid NetEase Edition save or the directory is \"/db\" ",
+                    "noManifest": "Error: MANIFEST file not found. Please ensure this is a valid NetEase Edition save or the directory is \"/db\" ",
+                    "notEncrypted": "Error: This save is not encrypted or uses an unsupported encryption format",
+                    "zipRead": "Error: Failed to read ZIP file. The file may be corrupted",
+                    "details": "Error details: ",
+                    "noCurrentThrow": "CURRENT file not found. Please ensure this is a valid NetEase Edition save",
+                    "noManifestThrow": "MANIFEST file not found in \"{0}\". Please ensure this is a valid NetEase Edition save",
+                    "rootDirectory": "root directory",
+                    "noFile": "No file selected",
+                    "readCurrentFailed": "Failed to read CURRENT file: ",
+                    "notEncryptedThrow": "Save is not encrypted or uses old encryption, cannot decrypt",
+                    "zipReadFailed": "Failed to read ZIP file: ",
+                    "noFolder": "No folder selected",
+                    "noCurrentFile": "CURRENT file not found",
+                    "noManifestFile": "MANIFEST file not found"
+                },
+                "version": {
+                    "current": "Current version: ",
+                    "latest": "Latest version: ",
+                    "changelog": "View changelog",
+                    "newVersion": "A new version is available. It is recommended to update.",
+                    "forceMessage": "⚠️ This version contains critical updates. Immediate update is strongly recommended.",
+                    "step1": "OK",
+                    "step2": "I understand",
+                    "step2Countdown": "I understand ({0}s)",
+                    "gotIt": "Got it",
+                    "remindLater": "Remind me later (24h)",
+                    "ignoreForever": "Don't remind again"
+                },
+                "folder": {
+                    "unsupportedNote": "⚠️ Current browser does not support folder selection. Please use the ZIP file upload feature.",
+                    "httpsNote": "⚠️ Folder decryption requires HTTPS. Please switch to https protocol and try again.",
+                    "hiddenNote": "⚠️ Current browser does not support folder selection. This button has been automatically hidden.",
+                    "httpsRequiredError": "This feature requires HTTPS. Please change http to https in the address bar and try again.",
+                    "httpsRequiredInfo": "HTTPS required",
+                    "unsupportedError": "Current browser does not support folder selection",
+                    "unsupportedError2": "Your browser does not support folder selection. Please use ZIP file decryption.",
+                    "selectFailed": "Failed to select folder",
+                    "invalidFolderInfo": "Invalid folder: Missing required files",
+                    "missingFilesError": "Error: Selected folder is missing CURRENT or MANIFEST files. Please ensure this is a NetEase Edition MC save directory or the directory is \"/db\" ",
+                    "apiUnsupported": "Current browser does not support folder selection API",
+                    "selected": "Folder selected: {0} ({1} files)",
+                    "selectedStatus": "Folder selected.",
+                    "overwriteWarning": " Warning: Decryption will overwrite original files directly. Please ensure you have backups!",
+                    "errorPrefix": "Failed to select folder: ",
+                    "cancelled": "User cancelled selection",
+                    "security": "Security restrictions. Please check browser permissions",
+                    "notSupported": "Browser does not support this feature",
+                    "unknownError": "Unknown error"
+                },
+                "file": {
+                    "typeError": "Error: Please upload a ZIP format save file\nSupported file format: .zip",
+                    "typeErrorInfo": "Wrong file type: {0}",
+                    "ready": "ZIP file ready. Click \"Start Decryption\" button",
+                    "selected": "Selected: {0} ({1})",
+                    "selectionFailed": "File selection failed"
+                },
+                "process": {
+                    "busy": "Processing...",
+                    "initializing": "Initializing...",
+                    "complete": "Decryption complete!",
+                    "success": "✓ Decryption complete!",
+                    "failed": "Processing failed",
+                    "idle": "Start Decryption"
+                },
+                "logs": {
+                    "versionCheckFailed": "Version check failed:",
+                    "selectDirectoryFailed": "Error selecting directory:",
+                    "fileSelectFailed": "File selection error:",
+                    "processFailed": "Processing error:",
+                    "processFileFailed": "Error processing file {0}:"
+                }
+            };
+
+            /* ==================== 通用工具 ==================== */
             function getCookie(name) {
-                const value = `; ${document.cookie}`;
-                const parts = value.split(`; ${name}=`);
+                const value = '; ' + document.cookie;
+                const parts = value.split('; ' + name + '=');
                 if (parts.length === 2) return parts.pop().split(';').shift();
                 return null;
             }
@@ -706,38 +801,116 @@ Please do not delete this content, thank you very much!
                 let expires = '';
                 if (days) {
                     const date = new Date();
-                    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
                     expires = '; expires=' + date.toUTCString();
                 }
                 document.cookie = name + '=' + (value || '') + expires + '; path=/';
             }
 
-            function checkReadonlyFolderApi() {
-                const input = document.createElement('input');
-                input.type = 'file';
-                return 'webkitdirectory' in input || 'directory' in input;
+            function format(template, ...values) {
+                return template.replace(/\{(\d+)\}/g, (match, index) => {
+                    const value = values[Number(index)];
+                    return value === undefined ? match : String(value);
+                });
             }
 
-            document.addEventListener('DOMContentLoaded', function() {
-                const uploadArea = document.getElementById('uploadArea');
-                const fileInput = document.getElementById('fileInput');
-                const browseBtn = document.getElementById('browseBtn');
-                const fsApiBtn = document.getElementById('fsApiBtn');
-                const apiNoteContainer = document.getElementById('apiNoteContainer');
-                const fileInfo = document.getElementById('fileInfo');
-                const processBtn = document.getElementById('processBtn');
-                const status = document.getElementById('status');
-                const progressBar = document.getElementById('progressBar');
-                const progressText = document.getElementById('progressText');
-                const downloadBtn = document.getElementById('downloadBtn');
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' B';
+                if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+                return (bytes / 1048576).toFixed(2) + ' MB';
+            }
 
-                const aboutBtn = document.getElementById('aboutBtn');
-                const sweetAlertOverlay = document.getElementById('sweetAlertOverlay');
-                const sweetAlertConfirmBtn = document.getElementById('sweetAlertConfirmBtn');
+            function createElement(tag, options) {
+                const element = document.createElement(tag);
+                const opts = options || {};
+                if (opts.className) element.className = opts.className;
+                if (opts.text !== undefined) element.textContent = opts.text;
+                if (opts.id) element.id = opts.id;
+                return element;
+            }
 
-                const versionAlertOverlay = document.getElementById('versionAlertOverlay');
-                const versionAlertContent = document.getElementById('versionAlertContent');
-                const versionAlertFooter = document.getElementById('versionAlertFooter');
+            function isSafeHttpUrl(value) {
+                try {
+                    const url = new URL(value, window.location.href);
+                    return url.protocol === 'http:' || url.protocol === 'https:';
+                } catch (error) {
+                    return false;
+                }
+            }
+
+            function createError(code, message) {
+                const error = new Error(message);
+                error.code = code;
+                return error;
+            }
+
+            /* ==================== 加解密（纯函数） ==================== */
+            function hasHeader(data, header) {
+                if (data.length < header.length) return false;
+                for (let i = 0; i < header.length; i++) {
+                    if (data[i] !== header[i]) return false;
+                }
+                return true;
+            }
+
+            function xorBytes(data, key) {
+                const result = new Uint8Array(data.length);
+                for (let i = 0; i < data.length; i++) {
+                    result[i] = data[i] ^ key[i % key.length];
+                }
+                return result;
+            }
+
+            function optimizeKey(key) {
+                if (key.length === 16) {
+                    const firstHalf = key.slice(0, 8);
+                    const secondHalf = key.slice(8, 16);
+                    let isRepeated = true;
+                    for (let i = 0; i < 8; i++) {
+                        if (firstHalf[i] !== secondHalf[i]) {
+                            isRepeated = false;
+                            break;
+                        }
+                    }
+                    if (isRepeated) return firstHalf;
+                }
+                return key;
+            }
+
+            function deriveKey(currentFileData, manifestName) {
+                const manifestBytes = new TextEncoder().encode(manifestName);
+                const source = new Uint8Array(manifestBytes.length + 1);
+                source.set(manifestBytes);
+                source[manifestBytes.length] = 0x0A;
+                return optimizeKey(xorBytes(currentFileData.slice(4), source));
+            }
+
+            function decryptBuffer(fileData, key) {
+                return xorBytes(fileData.slice(4), key);
+            }
+
+            /* ==================== 页面逻辑 ==================== */
+            function initApp() {
+                const byId = (id) => document.getElementById(id);
+                const dom = {
+                    uploadArea: byId('uploadArea'),
+                    fileInput: byId('fileInput'),
+                    browseBtn: byId('browseBtn'),
+                    fsApiBtn: byId('fsApiBtn'),
+                    apiNoteContainer: byId('apiNoteContainer'),
+                    fileInfo: byId('fileInfo'),
+                    processBtn: byId('processBtn'),
+                    status: byId('status'),
+                    progressBar: byId('progressBar'),
+                    progressText: byId('progressText'),
+                    downloadBtn: byId('downloadBtn'),
+                    aboutBtn: byId('aboutBtn'),
+                    aboutOverlay: byId('sweetAlertOverlay'),
+                    aboutConfirmBtn: byId('sweetAlertConfirmBtn'),
+                    versionOverlay: byId('versionAlertOverlay'),
+                    versionContent: byId('versionAlertContent'),
+                    versionFooter: byId('versionAlertFooter')
+                };
 
                 const state = {
                     currentFile: null,
@@ -746,523 +919,609 @@ Please do not delete this content, thank you very much!
                     isProcessing: false
                 };
 
-                const pseudoUnsupported = localStorage.getItem('fsApiPseudoUnsupported') === 'true';
-                const hasWriteApi = 'showDirectoryPicker' in window;
-                const hasReadApi = checkReadonlyFolderApi();
+                let downloadUrl = null;
+                let versionAlertCleanup = null;
 
-                const ua = navigator.userAgent;
-                const chromeMatch = ua.match(/\bChrome\/(\d+)(?:\.\d+)*\b/);
-                const chromeVer = chromeMatch ? parseInt(chromeMatch[1], 10) : null;
-
-                if (chromeVer !== null && chromeVer < 86 && !pseudoUnsupported) {
-                    localStorage.setItem('fsApiPseudoUnsupported', 'true');
+                /* ---------- 状态与进度 ---------- */
+                function errorSpan(text) {
+                    return createElement('span', { className: 'error', text });
                 }
 
-                if (localStorage.getItem('fsApiPseudoUnsupported') === 'true') {
-                    fsApiBtn.style.display = 'none';
-                    const note = document.createElement('p');
-                    note.className = 'api-note warning';
-                    note.innerHTML = '⚠️ Current browser does not support folder selection. Please use the ZIP file upload feature.';
-                    apiNoteContainer.appendChild(note);
-                } else {
-                    if (hasWriteApi) {
-                        fsApiBtn.style.display = 'inline-block';
-                    } else if (hasReadApi) {
-                        fsApiBtn.style.display = 'inline-block';
-                        const note = document.createElement('p');
-                        note.className = 'api-note warning';
-                        note.innerHTML = '⚠️ Folder decryption requires HTTPS. Please switch to https protocol and try again.';
-                        apiNoteContainer.appendChild(note);
-                    } else {
-                        fsApiBtn.style.display = 'none';
-                        const note = document.createElement('p');
-                        note.className = 'api-note warning';
-                        note.innerHTML = '⚠️ Current browser does not support folder selection. Please use the ZIP file upload feature.';
-                        apiNoteContainer.appendChild(note);
-                    }
+                function successSpan(text) {
+                    return createElement('span', { className: 'success', text });
                 }
 
-                aboutBtn.addEventListener('click', () => {
-                    sweetAlertOverlay.classList.add('show');
-                    document.body.style.overflow = 'hidden';
-                });
-                sweetAlertConfirmBtn.addEventListener('click', () => {
-                    sweetAlertOverlay.classList.remove('show');
-                    document.body.style.overflow = '';
-                });
-                sweetAlertOverlay.addEventListener('click', (e) => {
-                    if (e.target === sweetAlertOverlay) {
-                        sweetAlertOverlay.classList.remove('show');
-                        document.body.style.overflow = '';
-                    }
-                });
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && sweetAlertOverlay.classList.contains('show')) {
-                        sweetAlertOverlay.classList.remove('show');
-                        document.body.style.overflow = '';
-                    }
-                });
-                setTimeout(() => {
-                    sweetAlertOverlay.classList.add('show');
-                    document.body.style.overflow = 'hidden';
-                }, 800);
-
-                function checkVersion() {
-                    fetch(VERSION_CHECK_URL, { cache: 'no-cache' })
-                        .then(response => {
-                            if (!response.ok) throw new Error('Network error');
-                            return response.json();
-                        })
-                        .then(data => {
-                            const latestVersion = data.latest;
-                            const latestBuild = data.build || 0;
-                            const forceUpdate = data.force_update === true;
-                            const forceConfirm = data.force_confirm === true;
-                            const forceConfirmMessage = data.force_confirm_message_en || '';
-                            const forceConfirmDelay = data.force_confirm_delay || 0;
-
-                            if (!forceUpdate) {
-                                const ignoreVersion = getCookie(COOKIE_IGNORE_FOREVER);
-                                if (ignoreVersion && ignoreVersion === latestVersion) return;
-                                const lastRemind = getCookie(COOKIE_LAST_REMIND);
-                                if (lastRemind) {
-                                    const last = parseInt(lastRemind, 10);
-                                    const now = Date.now();
-                                    if (now - last < 24 * 60 * 60 * 1000) return;
-                                }
-                            }
-
-                            if (latestBuild > CURRENT_BUILD) {
-                                showVersionAlert(
-                                    latestVersion,
-                                    data.message_en || data.message || 'A new version is available. It is recommended to update.',
-                                    data.changelog,
-                                    forceUpdate,
-                                    forceConfirm,
-                                    forceConfirmMessage,
-                                    forceConfirmDelay
-                                );
-                            }
-                        })
-                        .catch(err => console.log('Version check failed:', err));
+                function showError(message) {
+                    dom.status.replaceChildren(errorSpan(message));
                 }
 
-                function showVersionAlert(latestVersion, message, changelogUrl, forceUpdate, forceConfirm, forceConfirmMessage, forceConfirmDelay) {
-                    let contentHtml = `<p>Current version: ${CURRENT_VERSION}<br>Latest version: ${latestVersion}</p>`;
-                    contentHtml += `<p>${message}</p>`;
-                    if (changelogUrl) contentHtml += `<p><a href="${changelogUrl}" target="_blank" style="color: var(--primary);">View changelog</a></p>`;
-                    versionAlertContent.innerHTML = contentHtml;
-                    versionAlertOverlay.classList.add('show');
-                    document.body.style.overflow = 'hidden';
-
-                    if (forceUpdate && forceConfirm) {
-                        versionAlertFooter.innerHTML = '<button class="sweet-alert-btn" id="versionForceStep1">OK</button>';
-                        document.getElementById('versionForceStep1').addEventListener('click', () => {
-                            const confirmMsg = forceConfirmMessage || '⚠️ This version contains critical updates. Immediate update is strongly recommended.';
-                            versionAlertContent.innerHTML = `
-                                <p>Current version: ${CURRENT_VERSION}<br>Latest version: ${latestVersion}</p>
-                                <p style="color: var(--error); font-weight: bold;">${confirmMsg}</p>
-                            `;
-                            const delay = parseInt(forceConfirmDelay) || 0;
-                            if (delay > 0) {
-                                versionAlertFooter.innerHTML = `<button class="sweet-alert-btn" id="versionForceStep2" disabled>I understand (${delay}s)</button>`;
-                                const btn = document.getElementById('versionForceStep2');
-                                let countdown = delay;
-                                const timer = setInterval(() => {
-                                    countdown--;
-                                    btn.textContent = `I understand (${countdown}s)`;
-                                    if (countdown <= 0) {
-                                        clearInterval(timer);
-                                        btn.textContent = 'I understand';
-                                        btn.disabled = false;
-                                    }
-                                }, 1000);
-                                btn.addEventListener('click', () => {
-                                    clearInterval(timer);
-                                    versionAlertOverlay.classList.remove('show');
-                                    document.body.style.overflow = '';
-                                });
-                            } else {
-                                versionAlertFooter.innerHTML = '<button class="sweet-alert-btn" id="versionForceStep2">I understand</button>';
-                                document.getElementById('versionForceStep2').addEventListener('click', () => {
-                                    versionAlertOverlay.classList.remove('show');
-                                    document.body.style.overflow = '';
-                                });
-                            }
-                        });
-                    } else if (forceUpdate) {
-                        versionAlertFooter.innerHTML = '<button class="sweet-alert-btn" id="versionForceConfirm">Got it</button>';
-                        document.getElementById('versionForceConfirm').addEventListener('click', () => {
-                            versionAlertOverlay.classList.remove('show');
-                            document.body.style.overflow = '';
-                        });
-                    } else {
-                        versionAlertFooter.innerHTML = `
-                            <button class="sweet-alert-btn" id="versionRemindLaterNew">Remind me later (24h)</button>
-                            <button class="sweet-alert-btn" id="versionIgnoreForeverNew">Don't remind again</button>
-                        `;
-                        document.getElementById('versionRemindLaterNew').addEventListener('click', () => {
-                            setCookie(COOKIE_LAST_REMIND, Date.now(), 1);
-                            versionAlertOverlay.classList.remove('show');
-                            document.body.style.overflow = '';
-                        });
-                        document.getElementById('versionIgnoreForeverNew').addEventListener('click', () => {
-                            setCookie(COOKIE_IGNORE_FOREVER, latestVersion, 3650);
-                            versionAlertOverlay.classList.remove('show');
-                            document.body.style.overflow = '';
-                        });
-                    }
+                function addNote(message) {
+                    dom.apiNoteContainer.appendChild(
+                        createElement('p', { className: 'api-note warning', text: message })
+                    );
                 }
-
-                versionAlertOverlay.addEventListener('click', (e) => {
-                    if (e.target === versionAlertOverlay) {
-                        versionAlertOverlay.classList.remove('show');
-                        document.body.style.overflow = '';
-                    }
-                });
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && versionAlertOverlay.classList.contains('show')) {
-                        versionAlertOverlay.classList.remove('show');
-                        document.body.style.overflow = '';
-                    }
-                });
-                setTimeout(checkVersion, 1000);
 
                 function updateProgress(percent, message) {
-                    const percentValue = Math.min(100, Math.max(0, percent));
-                    progressBar.style.width = percentValue + '%';
-                    progressText.textContent = Math.round(percentValue) + '%';
-                    if (message) status.innerHTML = message + '\nProgress: ' + Math.round(percentValue) + '%';
+                    const value = Math.min(100, Math.max(0, percent));
+                    dom.progressBar.style.width = value + '%';
+                    dom.progressText.textContent = Math.round(value) + '%';
+                    if (message) {
+                        dom.status.textContent = message + '\n' + TEXT.progress.label + Math.round(value) + '%';
+                    }
                 }
 
-                browseBtn.addEventListener('click', () => {
-                    fileInput.value = '';
-                    fileInput.click();
-                });
+                /* ---------- 弹窗 ---------- */
+                function syncBodyLock() {
+                    const anyOpen = dom.aboutOverlay.classList.contains('show')
+                        || dom.versionOverlay.classList.contains('show');
+                    document.body.style.overflow = anyOpen ? 'hidden' : '';
+                }
 
-                fsApiBtn.addEventListener('click', selectDirectory);
+                function openAbout() {
+                    dom.aboutOverlay.classList.add('show');
+                    syncBodyLock();
+                }
 
-                fileInput.addEventListener('change', (e) => {
-                    if (e.target.files.length > 0) {
-                        state.useFileSystemAPI = false;
-                        handleFileSelect(e.target.files[0]);
+                function closeAbout() {
+                    dom.aboutOverlay.classList.remove('show');
+                    syncBodyLock();
+                }
+
+                function makeAlertButton(label, options) {
+                    const opts = options || {};
+                    const button = createElement('button', { className: 'sweet-alert-btn', text: label });
+                    if (opts.id) button.id = opts.id;
+                    if (opts.disabled) button.disabled = true;
+                    if (opts.onClick) button.addEventListener('click', opts.onClick);
+                    return button;
+                }
+
+                function setVersionFooter(buttons) {
+                    dom.versionFooter.replaceChildren(...buttons);
+                }
+
+                function closeVersionAlert() {
+                    dom.versionOverlay.classList.remove('show');
+                    if (versionAlertCleanup) {
+                        versionAlertCleanup();
+                        versionAlertCleanup = null;
                     }
-                });
+                    syncBodyLock();
+                }
 
-                uploadArea.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    uploadArea.classList.add('dragover');
-                });
-                uploadArea.addEventListener('dragleave', () => {
-                    uploadArea.classList.remove('dragover');
-                });
-                uploadArea.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    uploadArea.classList.remove('dragover');
-                    if (e.dataTransfer.files.length > 0) {
-                        state.useFileSystemAPI = false;
-                        handleFileSelect(e.dataTransfer.files[0]);
+                /* ---------- 版本更新检测 ---------- */
+                function createVersionInfoParagraph(latestVersion) {
+                    const paragraph = createElement('p');
+                    paragraph.append(TEXT.version.current + CONFIG.version);
+                    paragraph.appendChild(document.createElement('br'));
+                    paragraph.append(TEXT.version.latest + latestVersion);
+                    return paragraph;
+                }
+
+                async function checkVersion() {
+                    try {
+                        const response = await fetch(CONFIG.versionCheckUrl, { cache: 'no-cache' });
+                        if (!response.ok) throw new Error(TEXT.errors.network);
+                        const data = await response.json();
+
+                        const latestVersion = data.latest;
+                        const latestBuild = Number(data.build) || 0;
+                        const forceUpdate = data.force_update === true;
+
+                        if (!forceUpdate) {
+                            const ignoredVersion = getCookie(CONFIG.cookieIgnoreForever);
+                            if (ignoredVersion && ignoredVersion === latestVersion) return;
+                            const lastRemind = getCookie(CONFIG.cookieLastRemind);
+                            if (lastRemind && Date.now() - parseInt(lastRemind, 10) < CONFIG.remindIntervalMs) return;
+                        }
+
+                        if (latestBuild <= CONFIG.build) return;
+
+                        const suffix = CONFIG.language === 'en' ? '_en' : '_zh';
+                        showVersionAlert({
+                            latestVersion,
+                            message: data['message' + suffix] || data.message || TEXT.version.newVersion,
+                            changelogUrl: data.changelog,
+                            forceUpdate,
+                            forceConfirm: data.force_confirm === true,
+                            forceConfirmMessage: data['force_confirm_message' + suffix] || '',
+                            forceConfirmDelay: Number(data.force_confirm_delay) || 0
+                        });
+                    } catch (error) {
+                        console.log(TEXT.logs.versionCheckFailed, error);
                     }
-                });
+                }
 
-                processBtn.addEventListener('click', startProcessing);
+                function showVersionAlert(information) {
+                    dom.versionContent.replaceChildren(
+                        createVersionInfoParagraph(information.latestVersion),
+                        createElement('p', { text: information.message })
+                    );
+
+                    if (information.changelogUrl && isSafeHttpUrl(information.changelogUrl)) {
+                        const link = createElement('a', { text: TEXT.version.changelog });
+                        link.href = information.changelogUrl;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.style.color = 'var(--primary)';
+                        const paragraph = createElement('p');
+                        paragraph.appendChild(link);
+                        dom.versionContent.appendChild(paragraph);
+                    }
+
+                    dom.versionOverlay.classList.add('show');
+                    syncBodyLock();
+                    renderVersionActions(information);
+                }
+
+                function renderVersionActions(information) {
+                    if (information.forceUpdate && information.forceConfirm) {
+                        setVersionFooter([
+                            makeAlertButton(TEXT.version.step1, {
+                                id: 'versionForceStep1',
+                                onClick: () => renderForceConfirm(information)
+                            })
+                        ]);
+                        return;
+                    }
+
+                    if (information.forceUpdate) {
+                        setVersionFooter([
+                            makeAlertButton(TEXT.version.gotIt, {
+                                id: 'versionForceConfirm',
+                                onClick: closeVersionAlert
+                            })
+                        ]);
+                        return;
+                    }
+
+                    setVersionFooter([
+                        makeAlertButton(TEXT.version.remindLater, {
+                            id: 'versionRemindLaterNew',
+                            onClick: () => {
+                                setCookie(CONFIG.cookieLastRemind, Date.now(), 1);
+                                closeVersionAlert();
+                            }
+                        }),
+                        makeAlertButton(TEXT.version.ignoreForever, {
+                            id: 'versionIgnoreForeverNew',
+                            onClick: () => {
+                                setCookie(CONFIG.cookieIgnoreForever, information.latestVersion, 3650);
+                                closeVersionAlert();
+                            }
+                        })
+                    ]);
+                }
+
+                function renderForceConfirm(information) {
+                    const confirmMessage = createElement('p', {
+                        text: information.forceConfirmMessage || TEXT.version.forceMessage
+                    });
+                    confirmMessage.style.color = 'var(--error)';
+                    confirmMessage.style.fontWeight = 'bold';
+                    dom.versionContent.replaceChildren(
+                        createVersionInfoParagraph(information.latestVersion),
+                        confirmMessage
+                    );
+
+                    const delay = information.forceConfirmDelay;
+                    if (delay <= 0) {
+                        setVersionFooter([
+                            makeAlertButton(TEXT.version.step2, {
+                                id: 'versionForceStep2',
+                                onClick: closeVersionAlert
+                            })
+                        ]);
+                        return;
+                    }
+
+                    let remaining = delay;
+                    const button = makeAlertButton(format(TEXT.version.step2Countdown, remaining), {
+                        id: 'versionForceStep2',
+                        disabled: true,
+                        onClick: closeVersionAlert
+                    });
+                    setVersionFooter([button]);
+
+                    const timer = setInterval(() => {
+                        remaining--;
+                        if (remaining <= 0) {
+                            clearInterval(timer);
+                            versionAlertCleanup = null;
+                            button.disabled = false;
+                            button.textContent = TEXT.version.step2;
+                            return;
+                        }
+                        button.textContent = format(TEXT.version.step2Countdown, remaining);
+                    }, 1000);
+                    versionAlertCleanup = () => clearInterval(timer);
+                }
+
+                /* ---------- 文件夹选择支持检测 ---------- */
+                function checkReadonlyFolderApi() {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    return 'webkitdirectory' in input || 'directory' in input;
+                }
+
+                function initFolderSupport() {
+                    const storedPseudoUnsupported = localStorage.getItem('fsApiPseudoUnsupported') === 'true';
+                    const hasWriteApi = 'showDirectoryPicker' in window;
+                    const hasReadApi = checkReadonlyFolderApi();
+                    const chromeMatch = navigator.userAgent.match(/\bChrome\/(\d+)(?:\.\d+)*\b/);
+                    const chromeVersion = chromeMatch ? parseInt(chromeMatch[1], 10) : null;
+
+                    let unsupported = storedPseudoUnsupported;
+                    if (chromeVersion !== null && chromeVersion < 86) {
+                        unsupported = true;
+                        localStorage.setItem('fsApiPseudoUnsupported', 'true');
+                    }
+
+                    if (unsupported) {
+                        dom.fsApiBtn.style.display = 'none';
+                        addNote(TEXT.folder.unsupportedNote);
+                    } else if (hasWriteApi) {
+                        dom.fsApiBtn.style.display = 'inline-block';
+                    } else if (hasReadApi) {
+                        dom.fsApiBtn.style.display = 'inline-block';
+                        addNote(TEXT.folder.httpsNote);
+                    } else {
+                        dom.fsApiBtn.style.display = 'none';
+                        addNote(TEXT.folder.unsupportedNote);
+                    }
+                }
+
+                /* ---------- 文件夹选择 ---------- */
+                async function scanDirectory(directoryHandle) {
+                    let hasCurrent = false;
+                    let hasManifest = false;
+                    let fileCount = 0;
+                    for await (const entry of directoryHandle.values()) {
+                        if (entry.kind !== 'file') continue;
+                        fileCount++;
+                        if (entry.name === 'CURRENT') hasCurrent = true;
+                        if (entry.name.startsWith('MANIFEST')) hasManifest = true;
+                    }
+                    return { hasCurrent, hasManifest, fileCount };
+                }
+
+                function describeDirectoryError(error) {
+                    if (error.name === 'AbortError') return TEXT.folder.cancelled;
+                    if (error.name === 'SecurityError') return TEXT.folder.security;
+                    if (error.message && error.message.includes('not supported')) return TEXT.folder.notSupported;
+                    return error.message || TEXT.folder.unknownError;
+                }
 
                 async function selectDirectory() {
                     if (!('showDirectoryPicker' in window)) {
-                        status.innerHTML = '<span class="error">This feature requires HTTPS. Please change http to https in the address bar and try again.</span>';
-                        fileInfo.textContent = 'HTTPS required';
-                        processBtn.disabled = true;
+                        showError(TEXT.folder.httpsRequiredError);
+                        dom.fileInfo.textContent = TEXT.folder.httpsRequiredInfo;
+                        dom.processBtn.disabled = true;
                         return;
                     }
-                    
+
                     if (localStorage.getItem('fsApiPseudoUnsupported') === 'true') {
-                        status.innerHTML = '<span class="error">Current browser does not support folder selection</span>';
-                        fileInfo.textContent = 'Failed to select folder';
-                        processBtn.disabled = true;
+                        showError(TEXT.folder.unsupportedError);
+                        dom.fileInfo.textContent = TEXT.folder.selectFailed;
+                        dom.processBtn.disabled = true;
                         return;
                     }
 
                     let pickerShown = false;
-                    const timeout = 1000;
-                    const timer = setTimeout(() => { pickerShown = true; }, timeout);
+                    const timer = setTimeout(() => { pickerShown = true; }, 1000);
 
                     try {
-                        if (!('showDirectoryPicker' in window)) throw new Error('Current browser does not support folder selection API');
-                        state.directoryHandle = await window.showDirectoryPicker();
+                        if (!('showDirectoryPicker' in window)) throw new Error(TEXT.folder.apiUnsupported);
+                        const directoryHandle = await window.showDirectoryPicker();
                         clearTimeout(timer);
-                        state.useFileSystemAPI = true;
 
-                        let hasCurrent = false, hasManifest = false, fileCount = 0;
-                        for await (const entry of state.directoryHandle.values()) {
-                            if (entry.kind === 'file') {
-                                fileCount++;
-                                if (entry.name === 'CURRENT') hasCurrent = true;
-                                if (entry.name.startsWith('MANIFEST')) hasManifest = true;
-                            }
-                        }
-                        if (!hasCurrent || !hasManifest) {
-                            status.innerHTML = '<span class="error">Error: Selected folder is missing CURRENT or MANIFEST files. Please ensure this is a NetEase Edition MC save directory or the directory is "/db" </span>';
-                            fileInfo.textContent = 'Invalid folder: Missing required files';
-                            processBtn.disabled = true;
+                        const scan = await scanDirectory(directoryHandle);
+                        if (!scan.hasCurrent || !scan.hasManifest) {
+                            showError(TEXT.folder.missingFilesError);
+                            dom.fileInfo.textContent = TEXT.folder.invalidFolderInfo;
+                            dom.processBtn.disabled = true;
                             return;
                         }
-                        fileInfo.textContent = `Folder selected: ${state.directoryHandle.name} (${fileCount} files)`;
-                        processBtn.disabled = false;
-                        status.innerHTML = 'Folder selected.<span class="error"> Warning: Decryption will overwrite original files directly. Please ensure you have backups!</span>';
+
+                        state.directoryHandle = directoryHandle;
+                        state.useFileSystemAPI = true;
+                        dom.fileInfo.textContent = format(TEXT.folder.selected, directoryHandle.name, scan.fileCount);
+                        dom.processBtn.disabled = false;
+                        dom.status.replaceChildren(
+                            document.createTextNode(TEXT.folder.selectedStatus),
+                            errorSpan(TEXT.folder.overwriteWarning)
+                        );
                     } catch (error) {
                         clearTimeout(timer);
-                        console.error('Error selecting directory:', error);
+                        console.error(TEXT.logs.selectDirectoryFailed, error);
+
                         if (error.name === 'AbortError' && !pickerShown) {
                             localStorage.setItem('fsApiPseudoUnsupported', 'true');
-                            fsApiBtn.style.display = 'none';
-                            const note = document.createElement('p');
-                            note.className = 'api-note warning';
-                            note.innerHTML = '⚠️ Current browser does not support folder selection. This button has been automatically hidden.';
-                            apiNoteContainer.appendChild(note);
-                            status.innerHTML = '<span class="error">Your browser does not support folder selection. Please use ZIP file decryption.</span>';
-                            fileInfo.textContent = 'Failed to select folder';
-                            processBtn.disabled = true;
+                            dom.fsApiBtn.style.display = 'none';
+                            addNote(TEXT.folder.hiddenNote);
+                            showError(TEXT.folder.unsupportedError2);
+                            dom.fileInfo.textContent = TEXT.folder.selectFailed;
+                            dom.processBtn.disabled = true;
                             return;
                         }
-                        let errorMsg = 'Failed to select folder: ';
-                        if (error.name === 'AbortError') errorMsg += 'User cancelled selection';
-                        else if (error.name === 'SecurityError') errorMsg += 'Security restrictions. Please check browser permissions';
-                        else if (error.message.includes('not supported')) errorMsg += 'Browser does not support this feature';
-                        else errorMsg += error.message;
-                        status.innerHTML = '<span class="error">' + errorMsg + '</span>';
-                        fileInfo.textContent = 'Failed to select folder';
-                        processBtn.disabled = true;
+
+                        showError(TEXT.folder.errorPrefix + describeDirectoryError(error));
+                        dom.fileInfo.textContent = TEXT.folder.selectFailed;
+                        dom.processBtn.disabled = true;
                     }
                 }
 
+                /* ---------- ZIP 文件选择 ---------- */
                 function handleFileSelect(file) {
                     try {
                         const isZipFile = file.type === 'application/zip' || file.name.toLowerCase().endsWith('.zip');
                         if (!isZipFile) {
-                            status.innerHTML = '<span class="error">Error: Please upload a ZIP format save file<br>Supported file format: .zip</span>';
-                            fileInfo.textContent = `Wrong file type: ${file.name}`;
-                            uploadArea.classList.add('error-border');
-                            setTimeout(() => uploadArea.classList.remove('error-border'), 3000);
-                            processBtn.disabled = true;
+                            showError(TEXT.file.typeError);
+                            dom.fileInfo.textContent = format(TEXT.file.typeErrorInfo, file.name);
+                            dom.uploadArea.classList.add('error-border');
+                            setTimeout(() => dom.uploadArea.classList.remove('error-border'), 3000);
+                            dom.processBtn.disabled = true;
                             return;
                         }
-                        uploadArea.classList.remove('error-border');
+
+                        dom.uploadArea.classList.remove('error-border');
                         state.currentFile = file;
-                        fileInfo.textContent = `Selected: ${file.name} (${formatFileSize(file.size)})`;
-                        processBtn.disabled = false;
-                        status.textContent = 'ZIP file ready. Click "Start Decryption" button';
+                        dom.fileInfo.textContent = format(TEXT.file.selected, file.name, formatFileSize(file.size));
+                        dom.processBtn.disabled = false;
+                        dom.status.textContent = TEXT.file.ready;
                     } catch (error) {
-                        console.error('File selection error:', error);
-                        status.innerHTML = '<span class="error">Error: ' + error.message + '</span>';
-                        fileInfo.textContent = 'File selection failed';
-                        processBtn.disabled = true;
+                        console.error(TEXT.logs.fileSelectFailed, error);
+                        showError(TEXT.errors.details + error.message);
+                        dom.fileInfo.textContent = TEXT.file.selectionFailed;
+                        dom.processBtn.disabled = true;
                     }
                 }
 
-                function formatFileSize(bytes) {
-                    if (bytes < 1024) return bytes + ' B';
-                    else if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
-                    else return (bytes / 1048576).toFixed(2) + ' MB';
-                }
+                /* ---------- 开始处理 ---------- */
+                const ERROR_MESSAGES = {
+                    NO_CURRENT: TEXT.errors.noCurrent,
+                    NO_MANIFEST: TEXT.errors.noManifest,
+                    NOT_ENCRYPTED: TEXT.errors.notEncrypted,
+                    ZIP_READ: TEXT.errors.zipRead
+                };
 
                 async function startProcessing() {
                     if ((!state.currentFile && !state.directoryHandle) || state.isProcessing) return;
                     state.isProcessing = true;
-                    processBtn.disabled = true;
-                    processBtn.textContent = 'Processing...';
-                    updateProgress(0, 'Initializing...');
+                    dom.processBtn.disabled = true;
+                    dom.processBtn.textContent = TEXT.process.busy;
+                    updateProgress(0, TEXT.process.initializing);
+
                     try {
-                        if (state.useFileSystemAPI) await processDirectory();
-                        else await processZipFile();
-                        updateProgress(100, 'Decryption complete!');
-                        status.innerHTML = '<span class="success">✓ Decryption complete!</span>';
+                        if (state.useFileSystemAPI) {
+                            await processDirectory();
+                        } else {
+                            await processZipFile();
+                        }
+                        updateProgress(100, TEXT.process.complete);
+                        dom.status.replaceChildren(successSpan(TEXT.process.success));
                         if (!state.useFileSystemAPI) {
-                            downloadBtn.style.display = 'block';
-                            downloadBtn.scrollIntoView({ behavior: 'smooth' });
+                            dom.downloadBtn.style.display = 'block';
+                            dom.downloadBtn.scrollIntoView({ behavior: 'smooth' });
                         }
                     } catch (error) {
-                        console.error('Processing error:', error);
-                        let errorDetail = 'Error details: ' + error.message;
-                        if (error.message.includes('CURRENT not found')) errorDetail = 'Error: CURRENT file not found. Please ensure this is a valid NetEase Edition save or the directory is "/db" ';
-                        else if (error.message.includes('MANIFEST not found')) errorDetail = 'Error: MANIFEST file not found. Please ensure this is a valid NetEase Edition save or the directory is "/db" ';
-                        else if (error.message.includes('not encrypted')) errorDetail = 'Error: This save is not encrypted or uses an unsupported encryption format';
-                        else if (error.message.includes('ZIP file')) errorDetail = 'Error: Failed to read ZIP file. The file may be corrupted';
-                        status.innerHTML = '<span class="error">' + errorDetail + '</span>';
-                        updateProgress(0, 'Processing failed');
+                        console.error(TEXT.logs.processFailed, error);
+                        updateProgress(0);
+                        showError(ERROR_MESSAGES[error.code] || TEXT.errors.details + error.message);
                     } finally {
-                        processBtn.disabled = false;
-                        processBtn.textContent = 'Start Decryption';
+                        dom.processBtn.disabled = false;
+                        dom.processBtn.textContent = TEXT.process.idle;
                         state.isProcessing = false;
                     }
                 }
 
-                async function processZipFile() {
-                    if (!state.currentFile) throw new Error('No file selected');
-                    updateProgress(5, 'Reading ZIP file...');
-                    let zip;
-                    try { zip = await JSZip.loadAsync(state.currentFile); } catch (zipError) { throw new Error('Failed to read ZIP file: ' + zipError.message); }
-
-                    updateProgress(15, 'Analyzing save structure...');
-                    
-                    let currentFileEntry = null;
-                    let manifestFileEntry = null;
+                /* ---------- 解密：ZIP ---------- */
+                function locateSaveEntries(zip) {
+                    const files = [];
+                    let currentEntry = null;
                     let targetDir = '';
-                    
-                    const allFiles = [];
-                    zip.forEach((relativePath, zipEntry) => {
-                        if (zipEntry.dir) return;
-                        allFiles.push(zipEntry);
-                        
-                        if (relativePath.endsWith('CURRENT') && !currentFileEntry) {
-                            const pathParts = relativePath.split('/');
-                            if (pathParts.length > 1) {
-                                currentFileEntry = zipEntry;
-                                targetDir = relativePath.substring(0, relativePath.lastIndexOf('/') + 1);
-                            } else if (!currentFileEntry) {
-                                currentFileEntry = zipEntry;
-                                targetDir = '';
-                            }
+
+                    zip.forEach((path, entry) => {
+                        if (entry.dir) return;
+                        files.push(entry);
+                        if (!currentEntry && path.split('/').pop() === 'CURRENT') {
+                            currentEntry = entry;
+                            targetDir = path.slice(0, path.lastIndexOf('/') + 1);
                         }
                     });
 
-                    if (!currentFileEntry) throw new Error('CURRENT file not found. Please ensure this is a valid NetEase Edition save');
+                    if (!currentEntry) {
+                        throw createError('NO_CURRENT', TEXT.errors.noCurrentThrow);
+                    }
 
-                    zip.forEach((relativePath, zipEntry) => {
-                        if (zipEntry.dir) return;
-                        if (relativePath === targetDir + 'MANIFEST' || relativePath.startsWith(targetDir + 'MANIFEST-')) {
-                            manifestFileEntry = zipEntry;
-                        }
-                    });
-
-                    if (!manifestFileEntry) throw new Error(`MANIFEST file not found in "${targetDir || 'root directory'}". Please ensure this is a valid NetEase Edition save`);
-
-                    updateProgress(25, 'Getting decryption key...');
-                    let currentFileData;
-                    try { currentFileData = await currentFileEntry.async('uint8array'); } catch (readError) { throw new Error('Failed to read CURRENT file: ' + readError.message); }
-                    
-                    const encryptionHeader = new Uint8Array([0x80, 0x1D, 0x30, 0x01]);
-                    if (!checkHeader(currentFileData, encryptionHeader)) throw new Error('Save is not encrypted or uses old encryption, cannot decrypt');
-                    
-                    const manifestName = manifestFileEntry.name.split('/').pop();
-                    const key = await getKey(currentFileData, manifestName);
-                    
-                    updateProgress(35, 'Decrypting and repacking files...');
-                    const newZip = new JSZip();
-                    
-                    const totalFiles = allFiles.length;
-                    let processedFiles = 0;
-                    
-                    for (const zipEntry of allFiles) {
-                        try {
-                            const fileData = await zipEntry.async('uint8array');
-                            const entryPath = zipEntry.name;
-                            
-                            const isInTargetDir = entryPath.startsWith(targetDir);
-                            
-                            if (isInTargetDir && checkHeader(fileData, encryptionHeader)) {
-                                newZip.file(entryPath, decryptFile(fileData, key));
-                            } else {
-                                newZip.file(entryPath, fileData);
-                            }
-                            
-                            processedFiles++;
-                            updateProgress(35 + (processedFiles / totalFiles) * 55, `Processing: ${processedFiles}/${totalFiles}`);
-                        } catch (fileError) { 
-                            console.warn(`Error processing file ${zipEntry.name}:`, fileError); 
+                    let manifestEntry = null;
+                    for (const entry of files) {
+                        const path = entry.name;
+                        if (path === targetDir + 'MANIFEST' || path.startsWith(targetDir + 'MANIFEST-')) {
+                            manifestEntry = entry;
                         }
                     }
 
-                    updateProgress(95, 'Generating complete decrypted save...');
-                    const content = await newZip.generateAsync({ 
-                        type: 'blob', 
-                        compression: 'DEFLATE', 
-                        compressionOptions: { level: 6 } 
-                    });
-                    
-                    const url = URL.createObjectURL(content);
-                    downloadBtn.href = url;
-                    downloadBtn.download = state.currentFile.name.replace(/\.zip$/i, '_decrypted.zip') || 'mc_decrypted_world.zip';
+                    if (!manifestEntry) {
+                        throw createError(
+                            'NO_MANIFEST',
+                            format(TEXT.errors.noManifestThrow, targetDir || TEXT.errors.rootDirectory)
+                        );
+                    }
+
+                    return { files, currentEntry, manifestEntry, targetDir };
                 }
 
-                async function processDirectory() {
-                    if (!state.directoryHandle) throw new Error('No folder selected');
-                    updateProgress(5, 'Scanning folder...');
-                    let currentFileHandle, manifestFileHandle, fileHandles = [];
-                    for await (const entry of state.directoryHandle.values()) {
-                        if (entry.kind === 'file') {
-                            fileHandles.push(entry);
-                            if (entry.name === 'CURRENT') currentFileHandle = entry;
-                            if (entry.name.startsWith('MANIFEST')) manifestFileHandle = entry;
-                        }
+                async function processZipFile() {
+                    if (!state.currentFile) throw new Error(TEXT.errors.noFile);
+
+                    updateProgress(5, TEXT.progress.readingZip);
+                    let zip;
+                    try {
+                        zip = await JSZip.loadAsync(state.currentFile);
+                    } catch (error) {
+                        throw createError('ZIP_READ', TEXT.errors.zipReadFailed + error.message);
                     }
-                    if (!currentFileHandle) throw new Error('CURRENT file not found');
-                    if (!manifestFileHandle) throw new Error('MANIFEST file not found');
-                    updateProgress(15, 'Reading encryption information...');
+
+                    updateProgress(15, TEXT.progress.locating);
+                    const { files, currentEntry, manifestEntry, targetDir } = locateSaveEntries(zip);
+
+                    updateProgress(25, TEXT.progress.gettingKey);
+                    let currentFileData;
+                    try {
+                        currentFileData = await currentEntry.async('uint8array');
+                    } catch (error) {
+                        throw new Error(TEXT.errors.readCurrentFailed + error.message);
+                    }
+
+                    if (!hasHeader(currentFileData, CONFIG.encryptionHeader)) {
+                        throw createError('NOT_ENCRYPTED', TEXT.errors.notEncryptedThrow);
+                    }
+
+                    const manifestName = manifestEntry.name.split('/').pop();
+                    const key = deriveKey(currentFileData, manifestName);
+                    updateProgress(35, TEXT.progress.decryptingRepacking);
+
+                    const newZip = new JSZip();
+                    let processedFiles = 0;
+                    for (const entry of files) {
+                        try {
+                            const fileData = await entry.async('uint8array');
+                            const path = entry.name;
+                            const shouldDecrypt = path.startsWith(targetDir)
+                                && hasHeader(fileData, CONFIG.encryptionHeader);
+                            newZip.file(path, shouldDecrypt ? decryptBuffer(fileData, key) : fileData);
+                        } catch (error) {
+                            console.warn(format(TEXT.logs.processFileFailed, entry.name), error);
+                        }
+                        processedFiles++;
+                        updateProgress(
+                            35 + (processedFiles / files.length) * 55,
+                            format(TEXT.progress.processing, processedFiles, files.length)
+                        );
+                    }
+
+                    updateProgress(95, TEXT.progress.generating);
+                    const content = await newZip.generateAsync({
+                        type: 'blob',
+                        compression: 'DEFLATE',
+                        compressionOptions: { level: 6 }
+                    });
+
+                    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+                    downloadUrl = URL.createObjectURL(content);
+                    dom.downloadBtn.href = downloadUrl;
+                    dom.downloadBtn.download = state.currentFile.name.replace(/\.zip$/i, '_decrypted.zip')
+                        || 'mc_decrypted_world.zip';
+                }
+
+                /* ---------- 解密：文件夹 ---------- */
+                async function processDirectory() {
+                    if (!state.directoryHandle) throw new Error(TEXT.errors.noFolder);
+                    updateProgress(5, TEXT.progress.scanning);
+
+                    const fileHandles = [];
+                    let currentFileHandle = null;
+                    let manifestFileHandle = null;
+                    for await (const entry of state.directoryHandle.values()) {
+                        if (entry.kind !== 'file') continue;
+                        fileHandles.push(entry);
+                        if (entry.name === 'CURRENT') currentFileHandle = entry;
+                        if (entry.name.startsWith('MANIFEST')) manifestFileHandle = entry;
+                    }
+
+                    if (!currentFileHandle) throw createError('NO_CURRENT', TEXT.errors.noCurrentFile);
+                    if (!manifestFileHandle) throw createError('NO_MANIFEST', TEXT.errors.noManifestFile);
+
+                    updateProgress(15, TEXT.progress.readingEncryption);
                     const currentFile = await currentFileHandle.getFile();
                     const currentFileData = new Uint8Array(await currentFile.arrayBuffer());
-                    const encryptionHeader = new Uint8Array([0x80, 0x1D, 0x30, 0x01]);
-                    if (!checkHeader(currentFileData, encryptionHeader)) throw new Error('Save is not encrypted or uses old encryption, cannot decrypt');
-                    updateProgress(25, 'Getting decryption key...');
-                    const manifestName = manifestFileHandle.name;
-                    const key = await getKey(currentFileData, manifestName);
-                    updateProgress(35, 'Decrypting files...');
+                    if (!hasHeader(currentFileData, CONFIG.encryptionHeader)) {
+                        throw createError('NOT_ENCRYPTED', TEXT.errors.notEncryptedThrow);
+                    }
+
+                    updateProgress(25, TEXT.progress.gettingKey);
+                    const key = deriveKey(currentFileData, manifestFileHandle.name);
+                    updateProgress(35, TEXT.progress.decryptingFiles);
+
                     let processedFiles = 0;
-                    const totalFiles = fileHandles.length;
                     for (const fileHandle of fileHandles) {
                         try {
                             const file = await fileHandle.getFile();
                             const fileData = new Uint8Array(await file.arrayBuffer());
-                            if (checkHeader(fileData, encryptionHeader)) {
-                                const decryptedData = decryptFile(fileData, key);
+                            if (hasHeader(fileData, CONFIG.encryptionHeader)) {
                                 const writable = await fileHandle.createWritable();
-                                await writable.write(decryptedData);
+                                await writable.write(decryptBuffer(fileData, key));
                                 await writable.close();
                             }
-                            processedFiles++;
-                            updateProgress(35 + (processedFiles / totalFiles) * 55, `Processing file: ${processedFiles}/${totalFiles}`);
-                        } catch (fileError) { console.warn(`Error processing file ${fileHandle.name}:`, fileError); }
+                        } catch (error) {
+                            console.warn(format(TEXT.logs.processFileFailed, fileHandle.name), error);
+                        }
+                        processedFiles++;
+                        updateProgress(
+                            35 + (processedFiles / fileHandles.length) * 55,
+                            format(TEXT.progress.processingFile, processedFiles, fileHandles.length)
+                        );
                     }
-                    updateProgress(100, 'Folder decryption complete!');
+                    updateProgress(100, TEXT.progress.folderComplete);
                 }
 
-                function checkHeader(fileData, header) {
-                    if (fileData.length < header.length) return false;
-                    for (let i = 0; i < header.length; i++) if (fileData[i] !== header[i]) return false;
-                    return true;
-                }
-
-                async function getKey(currentFileData, manifestName) {
-                    const encryptedData = currentFileData.slice(4);
-                    const encoder = new TextEncoder();
-                    const manifestBytes = encoder.encode(manifestName);
-                    const source = new Uint8Array(manifestBytes.length + 1);
-                    source.set(manifestBytes);
-                    source[manifestBytes.length] = 0x0A;
-                    const key = xor(encryptedData, source);
-                    return optimizeKey(key);
-                }
-
-                function xor(data, key) {
-                    const result = new Uint8Array(data.length);
-                    for (let i = 0; i < data.length; i++) result[i] = data[i] ^ key[i % key.length];
-                    return result;
-                }
-
-                function optimizeKey(key) {
-                    if (key.length === 16) {
-                        const firstHalf = key.slice(0, 8);
-                        const secondHalf = key.slice(8, 16);
-                        let isSame = true;
-                        for (let i = 0; i < 8; i++) if (firstHalf[i] !== secondHalf[i]) { isSame = false; break; }
-                        if (isSame) return firstHalf;
+                /* ---------- 事件绑定与启动 ---------- */
+                dom.aboutBtn.addEventListener('click', openAbout);
+                dom.aboutConfirmBtn.addEventListener('click', closeAbout);
+                dom.aboutOverlay.addEventListener('click', (event) => {
+                    if (event.target === dom.aboutOverlay) closeAbout();
+                });
+                dom.versionOverlay.addEventListener('click', (event) => {
+                    if (event.target === dom.versionOverlay) closeVersionAlert();
+                });
+                document.addEventListener('keydown', (event) => {
+                    if (event.key !== 'Escape') return;
+                    if (dom.versionOverlay.classList.contains('show')) {
+                        closeVersionAlert();
+                    } else if (dom.aboutOverlay.classList.contains('show')) {
+                        closeAbout();
                     }
-                    return key;
-                }
+                });
 
-                function decryptFile(fileData, key) {
-                    return xor(fileData.slice(4), key);
-                }
-            });
+                dom.browseBtn.addEventListener('click', () => {
+                    dom.fileInput.value = '';
+                    dom.fileInput.click();
+                });
+                dom.fsApiBtn.addEventListener('click', selectDirectory);
+                dom.fileInput.addEventListener('change', (event) => {
+                    if (event.target.files.length > 0) {
+                        state.useFileSystemAPI = false;
+                        handleFileSelect(event.target.files[0]);
+                    }
+                });
+                dom.uploadArea.addEventListener('dragover', (event) => {
+                    event.preventDefault();
+                    dom.uploadArea.classList.add('dragover');
+                });
+                dom.uploadArea.addEventListener('dragleave', () => {
+                    dom.uploadArea.classList.remove('dragover');
+                });
+                dom.uploadArea.addEventListener('drop', (event) => {
+                    event.preventDefault();
+                    dom.uploadArea.classList.remove('dragover');
+                    if (event.dataTransfer.files.length > 0) {
+                        state.useFileSystemAPI = false;
+                        handleFileSelect(event.dataTransfer.files[0]);
+                    }
+                });
+                dom.processBtn.addEventListener('click', startProcessing);
+
+                initFolderSupport();
+                setTimeout(openAbout, 800);
+                setTimeout(checkVersion, 1000);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
         })();
     </script>
 </body>

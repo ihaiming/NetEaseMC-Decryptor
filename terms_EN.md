@@ -1,6 +1,8 @@
 # Terms of Use
 
-**Effective Date: 2026-09-15**
+**Effective Date: 2026-12-24**
+
+> This English version is machine-translated using DeepSeek for reference only. In case of any discrepancy or ambiguity, the Chinese version shall prevail. For the authoritative version, please refer to the [Chinese version](terms.html).
 
 ## 1. Definitions
 
@@ -20,9 +22,11 @@
 
 2.3 If you do not agree with any term of this Agreement, please immediately stop using this Tool and close the relevant page.
 
+2.4 If you are under 18 years of age, please read these Terms together with your legal guardian and use this Tool only after obtaining your guardian's consent.
+
 ## 3. Service Description
 
-3.1 This Tool is used to decrypt NetEase Edition Minecraft saves and convert them to a format compatible with the international edition.
+3.1 This Tool decrypts NetEase Edition Minecraft saves locally in your browser, restoring encrypted save files to readable plaintext. This Tool **does not perform save format conversion**, and does not guarantee that the decrypted result can be read or used directly by the international edition or any other edition.
 
 3.2 All decryption operations are performed locally in your browser. No save files are uploaded to any server.
 
@@ -52,13 +56,11 @@
 
 ## 6. Prohibited Conduct
 
-6.1 This Tool is open source under the GPL-3.0 license, and you may freely use, modify, and distribute it in compliance with the license terms. However, regarding the use scenarios of the Tool, the following are **strictly prohibited**:
+6.1 This Tool is open source under the GPL-3.0 license. Your use, modification, and distribution of the code are governed by the terms of the GPL-3.0 license; this Agreement does not impose additional restrictions on the rights granted by GPL-3.0.
 
-- Decrypting, extracting, or processing saves belonging to others;
-- Without authorization, integrating this Tool into any commercial service provided to third parties;
-- Any illegal or infringing purposes;
-- Bypassing official game restrictions or disrupting game balance;
-- Removing, modifying, or concealing copyright notices, license information, or author attribution in this Tool.
+6.2 Do not use this Tool for purposes that violate applicable law or infringe the lawful rights of others, including but not limited to processing saves belonging to others without authorization or circumventing game terms of service. You bear full responsibility for any such use, which is independent of the code license granted by GPL-3.0.
+
+6.3 When modifying or redistributing this Tool, please retain the corresponding copyright and license notices and indicate your modifications as required by GPL-3.0.
 
 ## 7. Third-Party Services and Content
 
@@ -82,6 +84,8 @@
 
 9.3 Some jurisdictions do not allow the exclusion or limitation of indirect damages, so the above limitation may not apply to you. In such cases, liability shall be limited to the minimum extent permitted by law.
 
+9.4 This section does not exclude or limit liability that cannot be excluded or limited under applicable law, nor does it exclude any consumer rights you may have under law.
+
 ## 10. Force Majeure
 
 10.1 The Project Author shall not be liable if this Tool cannot be used normally due to force majeure or other causes beyond its control.
@@ -90,7 +94,7 @@
 
 ## 11. Changes to These Terms
 
-11.1 These Terms may be updated at any time, and updates will be posted on this page.
+11.1 These Terms may be updated at any time. Updates will be posted on this page together with a revised effective date.
 
 11.2 Continued use of this Tool constitutes acceptance of the modified Terms. If you do not agree with the changes, you should stop using this Tool.
 
@@ -108,8 +112,10 @@
 
 14.1 These Terms constitute the entire agreement between you and the Project Author regarding the use of this Tool, superseding any prior oral or written communications and agreements.
 
-## 15. Contact Us
+## 15. Trademark and Non-Official Statement
 
-15.1 If you have any questions about these Terms, please contact us via the [Contact Us](https://hm0.top/start-page.html) page or the project's GitHub Issues.
+15.1 This Tool is an unofficial tool and is not affiliated with, endorsed by, or authorized by Mojang Studios, Microsoft Corporation, NetEase, Inc., or their affiliates. Minecraft and related names, logos, and trademarks belong to their respective rights holders.
 
-**The final right of interpretation of these Terms belongs to the Project Author.**
+## 16. Contact Us
+
+16.1 If you have any questions about these Terms, please contact us via the [Contact Us](https://hm0.top/start-page.html) page or the project's GitHub Issues page.

@@ -1,6 +1,8 @@
 # Privacy Policy
 
-**Effective Date: 2026-09-15**
+**Effective Date: 2026-12-24**
+
+> This English version is machine-translated using DeepSeek for reference only. In case of any discrepancy or ambiguity, the Chinese version shall prevail. For the authoritative version, please refer to the [Chinese version](privacy.html).
 
 ## 1. Introduction
 
@@ -18,22 +20,25 @@
 
 2.3 **Decryption Results**: Decrypted files also exist only on your local device. You download them yourself or overwrite the original files. This Tool cannot access them.
 
+2.4 **Other Information**: This Tool does not use any analytics, advertising, or user-tracking services, and does not actively collect device identifiers, browsing history, or other personal information.
+
 ## 3. Local Storage and Cookies
 
-3.1 This Tool may use **localStorage** and **Cookies** to record the following preference information:
+3.1 This Tool uses **localStorage** and **Cookies** to store the following local preferences:
 
-- Whether the folder selection function is available (to avoid repeated detection);
-- The ignore status and specific version number of update reminders.
+- **localStorage key `fsApiPseudoUnsupported`**: records the result of the browser folder selection capability check to avoid repeated detection;
+- **Cookie `version_ignore_forever`**: records the version number for which you chose "Don't remind again", valid for 3650 days;
+- **Cookie `version_last_remind`**: records the time when you chose "Remind me later (24h)", valid for 1 day.
 
-3.2 The above information is stored only in your browser locally, does not involve any personal identification, and will not be uploaded or shared with third parties.
+3.2 The above information is stored only in your browser locally and is used to provide the corresponding functions. It is not uploaded or shared with third parties.
 
-3.3 You can clear this local storage and these cookies through your browser settings without affecting the normal use of this Tool.
+3.3 You can clear this local storage and these cookies through your browser settings. After clearing, the related reminders and compatibility detection will run again, but the decryption functions themselves are not affected.
 
 ## 4. Version Check Requests
 
 4.1 This Tool requests the public **version.json** file from the project server to check whether a new version is available.
 
-4.2 This request does not carry any personal data, save content, or browsing history. It is used solely to obtain version information.
+4.2 This request does not contain your save content, account information, or browsing history. As with any network request, your browser sends basic technical information such as your IP address, User-Agent, and Referer (if sent by the browser) to the server, which may record this information solely to obtain version information and for basic operation and maintenance.
 
 4.3 During the request, the server may record basic access logs (see Section 5).
 
@@ -52,15 +57,14 @@
 
 ## 6. Third-Party Services
 
-6.1 This Tool uses the following third-party resources:
+6.1 The pages of this Tool actually load the following third-party resources:
 
-- **JSZip**: loaded via CDN, used to process ZIP files locally in the browser;
-- **Google Fonts**: used to load page fonts;
-- **shields.io**: used to display the license badge.
+- **JSZip** (`cdnjs.cloudflare.com`, a CDN provided by Cloudflare): used to process ZIP files locally in the browser;
+- **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): used to load page fonts.
 
-6.2 When loading these resources, your browser may send requests to the corresponding third-party servers, and those third parties may record their own access logs. The Project Author is not responsible for the data handling practices of third-party services.
+6.2 When loading these resources, your browser sends requests to the corresponding third-party servers. These requests may include technical information such as your IP address, User-Agent, and Referer, and the third parties may record logs under their own policies and privacy rules. These services may be located outside China, so requests to them may involve cross-border transfer of information such as IP addresses. The Project Author cannot control how third parties handle this information.
 
-6.3 If you do not wish to communicate with these third-party servers, you may choose to use this Tool offline (by opening the local HTML file directly), though some features may be limited.
+6.3 If you do not wish to communicate with these third-party servers, you can save the page and dependencies such as JSZip locally and use the Tool offline. When offline, version checking is unavailable (without affecting decryption); ZIP decryption requires JSZip to be provided locally, and folder decryption does not depend on JSZip.
 
 ## 7. Data Security
 
@@ -76,7 +80,7 @@
 
 ## 9. Policy Changes
 
-9.1 This Privacy Policy may be updated at any time, and updates will be posted on this page.
+9.1 This Privacy Policy may be updated at any time. Updates will be posted on this page together with a revised effective date.
 
 9.2 In the event of significant changes, the Project Author may notify users through version update reminders or other means.
 
@@ -84,6 +88,4 @@
 
 ## 10. Contact Us
 
-10.1 If you have any questions, comments, or suggestions about this Privacy Policy, please contact us via the [Contact Us](https://hm0.top/start-page.html) page or the project's GitHub Issues.
-
-**The final right of interpretation of this Privacy Policy belongs to the Project Author.**
+10.1 If you have any questions, comments, or suggestions about this Privacy Policy, please contact us via the [Contact Us](https://hm0.top/start-page.html) page or the project's GitHub Issues page.
